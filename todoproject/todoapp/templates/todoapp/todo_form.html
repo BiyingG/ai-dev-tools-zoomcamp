@@ -1,0 +1,21 @@
+{% extends 'todoapp/base.html' %}
+
+{% block content %}
+    <h2>{% if todo %}Edit TODO{% else %}Create TODO{% endif %}</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <label>Title:</label>
+        <input type="text" name="title" value="{{ todo.title|default:'' }}" required>
+        
+        <label>Description:</label>
+        <textarea name="description" rows="4">{{ todo.description|default:'' }}</textarea>
+        
+        <label>Due Date:</label>
+        <input type="date" name="due_date" value="{{ todo.due_date|date:'Y-m-d'|default:'' }}">
+        
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{% url 'todo_list' %}" class="btn">Cancel</a>
+    </form>
+{% endblock %}

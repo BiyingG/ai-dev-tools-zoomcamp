@@ -1,0 +1,31 @@
+{% extends 'todoapp/base.html' %}
+
+{% block content %}
+    <a href="{% url 'todo_create' %}" class="btn btn-primary">Create New TODO</a>
+    
+    <h2>All TODOs</h2>
+    
+    {% for todo in todos %}
+        <div class="todo-item {% if todo.is_resolved %}resolved{% endif %}">
+            <h3>{{ todo.title }}</h3>
+            <p>{{ todo.description }}</p>
+            {% if todo.due_date %}
+                <p><strong>Due Date:</strong> {{ todo.due_date }}</p>
+            {% endif %}
+            <p><strong>Status:</strong> {% if todo.is_resolved %}Resolved{% else %}Pending{% endif %}</p>
+            
+            <div>
+                <a href="{% url 'todo_edit' todo.pk %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-danger">Delete</a>
+                <form method="post" action="{% url 'todo_toggle_resolved' todo.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success">
+                        {% if todo.is_resolved %}Mark as Pending{% else %}Mark as Resolved{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% empty %}
+        <p>No TODOs yet. Create one!</p>
+    {% endfor %}
+{% endblock %}
